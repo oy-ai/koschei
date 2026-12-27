@@ -1,0 +1,7 @@
+macos-entitlements-plugin.plist	Contents/Frameworks/* Helper (Plugin).app
+macos-entitlements-plugin.plist	Contents/Frameworks/* Helper (Plugin).app/*
+macos-entitlements-plugin.plist	Contents/Resources/runtime/primary-runtime/dependencies/python/bin/python3*
+macos-entitlements.plist	Contents/Frameworks/* Helper.app
+macos-entitlements.plist	Contents/Frameworks/* Helper.app/*
+macos-entitlements.plist	Contents/MacOS/*
+macos-entitlements-inherit.plist	*

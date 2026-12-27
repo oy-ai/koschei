@@ -1,0 +1,14 @@
+{
+  "name": "@oy-ai/konyok-dsh-preset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Preinstalled profile layer of the konyok desktop bundle: one local model provider (konyok on loopback), every telemetry / cloud / account feature off. Listed LAST in the Desktop profile's bundles.",
+  "license": "Apache-2.0",
+  "files": ["preset.yml"],
+  "dsh": {
+    "bundle": {
+      "patch": "./preset.yml"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.1.2",
+  "brand": {
+    "productName": "Koschei",
+    "appId": "ai.oy-ai.koschei",
+    "scheme": "koschei",
+    "artifactName": "Koschei-${version}-${arch}",
+    "homepage": "https://github.com/oy-ai/koschei",
+    "engineHomepage": "https://github.com/oy-ai/konyok",
+    "upstreamName": "DeepSeek Harness",
+    "credit": "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0)."
+  },
+  "features": {
+    "autoUpdate": false,
+    "cloudAccount": false,
+    "internetTools": false
+  },
+  "konyok": {
+    "defaultModel": "hf:unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+    "contextWindow": 32768,
+    "models": [
+      { "ref": "hf:unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL", "name": "Qwen4 35B-A3B (36.2 GB)", "downloadGb": 36.2, "memoryGb": 64, "toolCalls": "qwen3_coder_xml" },
+      { "ref": "hf:unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL", "name": "Qwen3.6 35B-A3B (22 GB)", "downloadGb": 22, "memoryGb": 36, "toolCalls": "qwen3_coder_xml" },
+      { "ref": "hf:unsloth/Qwen3.5-9B-GGUF:Q4_K_M", "name": "Qwen3.5 9B (5.7 GB)", "downloadGb": 5.7, "memoryGb": 16, "toolCalls": "qwen3_coder_xml" },
+      { "ref": "hf:unsloth/Qwen3.5-4B-GGUF:Q4_K_M", "name": "Qwen3.5 4B (2.7 GB)", "downloadGb": 2.7, "memoryGb": 8, "toolCalls": "qwen3_coder_xml" },
+      { "ref": "hf:unsloth/Qwen3.5-2B-GGUF:Q4_K_M", "name": "Qwen3.5 2B (1.3 GB)", "downloadGb": 1.3, "memoryGb": 8, "toolCalls": "qwen3_coder_xml" }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "darwin:en-US": {
+    "menu": [
+      { "label": "About Koschei", "role": "about" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "Koschei",
+      "applicationVersion": "1.0.0",
+      "credits": "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0).\nhttps://github.com/oy-ai/koschei",
+      "website": "https://github.com/oy-ai/koschei",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "darwin:zh-CN": {
+    "menu": [
+      { "label": "关于 Koschei", "role": "about" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "Koschei",
+      "applicationVersion": "1.0.0",
+      "credits": "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0).\nhttps://github.com/oy-ai/koschei",
+      "website": "https://github.com/oy-ai/koschei",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "win32:zh-CN": {
+    "menu": [
+      { "label": "关于 Koschei" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "Koschei",
+      "applicationVersion": "1.0.0",
+      "credits": "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0).\nhttps://github.com/oy-ai/koschei",
+      "website": "https://github.com/oy-ai/koschei",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "win32:en-US": {
+    "menu": [
+      { "label": "About Koschei" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "Koschei",
+      "applicationVersion": "1.0.0",
+      "credits": "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0).\nhttps://github.com/oy-ai/koschei",
+      "website": "https://github.com/oy-ai/koschei",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  }
+}

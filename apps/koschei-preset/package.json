@@ -1,0 +1,23 @@
+{
+  "name": "@deepseek-ai/dsh-koschei-preset",
+  "description": "LOCAL FORK ONLY (not published): konyok local-model preset layer, telemetry/cloud/account off",
+  "version": "0.2.2-rc.3",
+  "private": false,
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-client-ui-brand-koschei": "workspace:*"
+  }
+}

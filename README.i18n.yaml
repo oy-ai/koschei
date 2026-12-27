@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write README.md
+/koschei:
+  en: a0b2e194a4b486ab
+  zh: 3957ca18a07036c2
+/koschei/requirements:
+  en: 5f584980e1150259
+  zh: ebe2874ef4a0f82d
+/koschei/install:
+  en: 783895a9e17dcb61
+  zh: fb4b9a06a0115ab8
+/koschei/privacy:
+  en: b370416d4a40544b
+  zh: dbd9949df4be489d
+/koschei/safety:
+  en: 6519b2309359eeff
+  zh: d94e4f8458425adf
+/koschei/build-from-source:
+  en: ef8b1861c1a77a9f
+  zh: 69680e27e16f8a14
+/koschei/development:
+  en: 17cec9d83c0b9c7b
+  zh: 895a5f9d0f310481
+/koschei/license:
+  en: f6f6359395ba21ea
+  zh: b185930fe8b69054

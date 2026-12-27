@@ -1,0 +1,161 @@
+# Koschei desktop app: preinstalled dsh profile layer (local model only, nothing leaves the computer).
+# Package @deepseek-ai/dsh-koschei-preset (package.json beside this file, `dsh.bundle.patch: ./preset.yml`).
+#
+# WHERE THIS LAYER SITS (dsh Desktop, read from the dsh source 0.2.2-rc.3):
+#   1. bundles, in the profile manifest's order ($DSH_HOME/profiles/desktop/package.json `dsh.profile.bundles`):
+#        @deepseek-ai/dsh-base  ->  @deepseek-ai/dsh-web-app  ->  @deepseek-ai/dsh-koschei-preset (THIS FILE, last)
+#      (packages/boot/app-boot/src/profile-context.ts readProfilePatches; apps/desktop/src/project-manager.ts writes
+#      the manifest from PROFILE_TEMPLATES.web; the bundle fork adds this package to that list + to app.asar/dsh.)
+#   2. $DSH_HOME/profiles/desktop/cordis.patch.yml  = the UI layer (Settings / Models page write only here).
+#   3. $DSH_HOME/cordis.patch.yml                   = home layer (unused by us).
+#   4. --patch overlays: NONE in Desktop (apps/desktop-host/src/index.ts passes `patchFiles: []`).
+#   5. launcher env patch: DSH_TELEMETRY_DISABLED (any non-empty value) disables `session-telemetry-otel` AFTER all
+#      layers, so the UI cannot turn it back on. The konyok shell always sets it for the Host child.
+# So everything below is a DEFAULT: the person can override any row in Settings (stored in layer 2). What must hold
+# even against a UI edit is enforced by the shell, not here: env (DSH_TELEMETRY_DISABLED), no updater feed, and
+# leaving cloud-only packages out of the shipped package set (see apps/desktop/src/konyok-sidecar.ts).
+#
+# A patch row replaces the target row's whole `config` (packages/bundle/base/cordis.patch.yml header), so rows with
+# `config` below restate everything they need.
+#
+# Per-launch values come only from the environment the Electron main process gives the Host child:
+#   KONYOK_BASE_URL  http://127.0.0.1:<port>/v1 (port picked free at each launch, konyok bound to it)
+#   KONYOK_API_KEY   random per-launch bearer; konyok gets the same value via its bearer_file (never written to the
+#                    profile, never logged). Its presence also makes Desktop skip the DeepSeek welcome/API-key window
+#                    (apps/desktop/src/welcome-backend.ts: hasApiKey = any configured provider apiKeyEnv).
+
+# ---------------------------------------------------------------------------------------------------------------
+# 1. No telemetry, no product analytics, no feedback upload (same ids as Desktop's)
+# ---------------------------------------------------------------------------------------------------------------
+# Session-log OTel export to dsh-otel-collector.deepseeksvc.com (base bundle). Also forced off by DSH_TELEMETRY_DISABLED.
+- id: session-telemetry-otel
+  disabled: true
+# Desktop-only: OTLP product telemetry exporter (default https://dsh-otel-collector.deepseeksvc.com/v1/logs,
+# packages/host/product-telemetry-otel) and the product-analytics event source feeding it (device/OS/CPU facts,
+# clicks; web-app bundle mounts both only for profile `desktop`). With them off, welcome-backend.analyticsEnabled()
+# fails -> false, so the Electron main process tracks nothing either.
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+# Like/Dislike + /feedback only exist to release a session prefix to the OTel exporter above: hide them.
+- id: ui-message-feedback
+  disabled: true
+- id: command-feedback
+  disabled: true
+# "Upload Session Log when using the official model API": no official API, no upload.
+- id: ui-settings-session-log
+  disabled: true
+
+# ---------------------------------------------------------------------------------------------------------------
+# 2. No DeepSeek cloud: official models, account, account UI, DeepSeek search/fetch APIs
+# ---------------------------------------------------------------------------------------------------------------
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: ui-settings-account
+  disabled: true
+- id: ui-account-notifications
+  disabled: true
+# The Electron shell treats a missing `account` namespace as signed out (welcome-backend.ts, product.json
+# features.cloudAccount = false), so the DeepSeek account plugin is not mounted at all.
+- id: deepseek-account
+  disabled: true
+- id: web-search-deepseek
+  disabled: true
+- id: web-deepseek-api
+  disabled: true
+
+# ---------------------------------------------------------------------------------------------------------------
+# 3. No model-initiated internet. The presets (standard / ptc / cordis) mount tool-web inside their own config, so
+#    the tools stay listed; with no provider they return a structured "unavailable" error
+#    (packages/web/tool-web README). `web` stays mounted because tool-web injects it.
+# ---------------------------------------------------------------------------------------------------------------
+# web_fetch and plugin installation from npm are behind one explicit switch, off by default: the shell's
+# "Allow internet tools" menu item sets KOSCHEI_INTERNET_TOOLS=1 for the Host and restarts it.
+- id: web-fetch-http
+  disabled: !!js "process.env.KOSCHEI_INTERNET_TOOLS !== '1'"
+- id: web
+  config:
+    searchProvider: none
+    fetchProvider: !!js "process.env.KOSCHEI_INTERNET_TOOLS === '1' ? 'http' : 'none'"
+# Plugin installs ask pnpm with an explicit --registry; with the switch off that is a closed loopback port.
+- id: plugin-manager
+  config:
+    registry: !!js "process.env.KOSCHEI_INTERNET_TOOLS === '1' ? 'https://registry.npmjs.org/' : 'http://127.0.0.1:9/'"
+    fallbackRegistries: !!js "process.env.KOSCHEI_INTERNET_TOOLS === '1' ? ['https://registry.npmmirror.com/'] : []"
+# The install dialog's npm / npmmirror race (registry.npmjs.org, registry.npmmirror.com) never runs.
+- id: ui-plugin-manager
+  config:
+    registryProbeEnabled: false
+- id: ui-settings-web-search
+  disabled: true
+# In-app HTTP(S) browser tabs (Desktop-only sidebar): a person can still open links in the system browser.
+- id: ui-sidebar-browser
+  disabled: true
+
+# Rows that only add DeepSeek-specific fields to requests sent to api.deepseek.com (inert with llm-deepseek off).
+- id: deepseek-llm-api-extensions
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
+# ---------------------------------------------------------------------------------------------------------------
+# 4. Models: ONE provider, konyok on this computer
+# ---------------------------------------------------------------------------------------------------------------
+# konyok serve is started by the Electron main process as a child (konyok-sidecar.ts) with
+# serve.toml from serve.toml.tmpl: listener 127.0.0.1:<port> + bearer_file, [pull] offline = true.
+# Stable ids, independent of which weights are installed:
+#   local       the model the person chose in the app's Models window (serve.toml [[model]] id = "local")
+#   local:fast  the same weights, thinking off (konyok [model.variants], chat_template_kwargs.enable_thinking=false)
+# Every other downloaded model is also served under its ref (konyok [pull] serve_cached = true), e.g.
+# "hf:Qwen/Qwen3-8B-GGUF:Q4_K_M"; Settings -> Models -> fetch available models (GET <baseURL>/models with the
+# bearer, packages/llm/llm-pi-ai/src/discovery.ts) lets the person adopt them; that write lands in the UI layer.
+- id: llm-pi-ai
+  config:
+    providers:
+      konyok:
+        displayName: This computer (konyok)
+        api: openai-completions
+        baseURL: !!js "process.env.KONYOK_BASE_URL || 'http://127.0.0.1:9/v1'"
+        apiKeyEnv: KONYOK_API_KEY
+        defaultContextWindow: 32768
+        defaultMaxTokens: 8192
+        # first request after a model switch loads weights from disk: generous
+        timeoutMs: 1800000
+        streamIdleTimeoutMs: 600000
+        models:
+          - id: local
+            name: Local model
+            contextWindow: 32768     # = n_ctx in serve.toml.tmpl; the app rewrites both together if it changes
+            maxTokens: 8192
+            input: [text]            # the app may write [text, image] here (UI layer) for a model with mmproj
+          - id: local:fast
+            name: Local model (fast, no thinking)
+            contextWindow: 32768
+            maxTokens: 8192
+            input: [text]
+
+# Session titles come from the first words of the prompt, not from a second model request: on a local model a
+# title request competes with the first turn for the same GPU (and konyok 0.1.0-rc.2 does not finish two cold
+# requests at once).
+- id: session-title-llm
+  disabled: true
+
+- id: agent-default-model
+  config:
+    provider: konyok
+    model: local
+
+# ---------------------------------------------------------------------------------------------------------------
+# Brand (docs/BRANDING.md layer 1): the Koschei mark and name fill the upstream brand slots (sidebar mark + name,
+# New Session hero mark) instead of the DeepSeek whale artwork of ui-brand-official.
+# ---------------------------------------------------------------------------------------------------------------
+- id: ui-brand-official
+  disabled: true
+- insert:
+    - id: ui-brand-koschei
+      name: '@deepseek-ai/dsh-client-ui-brand-koschei'

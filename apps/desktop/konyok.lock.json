@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "commit": "f75402f6a59f",
+  "targets": {
+    "mac-arm64": {
+      "archive": "konyok-0.1.0-macos-arm64-metal.tar.gz",
+      "sha256": "04e9cb62010afea5de095f2ab194c28eb386a25f0bf2ff01aa87249cf97318cc"
+    }
+  }
+}

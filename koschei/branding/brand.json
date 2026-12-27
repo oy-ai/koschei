@@ -1,0 +1,56 @@
+{
+  "$comment": "Koschei brand overlay data, applied by overlay.mjs to build output only (never to upstream sources). See docs/BRANDING.md.",
+  "keep": [
+    "Built on DeepSeek Harness (MIT) and the konyok inference engine (Apache-2.0)."
+  ],
+  "replace": [
+    ["DeepSeek Harness 目前的 0.2 版本", "Koschei 目前"],
+    ["DeepSeek Harness 0.2", "Koschei"],
+    ["DeepSeek Harness Desktop", "Koschei"],
+    ["DeepSeek Harness", "Koschei"],
+    ["DSH Local Build", "Koschei"],
+    ["Lokaler DSH-Build", "Koschei"],
+    ["Compilación local de DSH", "Koschei"],
+    ["DSH 本地构建", "Koschei"],
+    ["Build local DSH", "Koschei"],
+    ["Version locale de DSH", "Koschei"],
+    ["Versão local do DSH", "Koschei"],
+    ["Místní build DSH", "Koschei"],
+    ["Локальная сборка DSH", "Koschei"],
+    ["DSHローカルビルド", "Koschei"],
+    ["\"apple-mobile-web-app-title\" content=\"DSH\"", "\"apple-mobile-web-app-title\" content=\"Koschei\""],
+    ["\"short_name\": \"DSH\"", "\"short_name\": \"Koschei\""]
+  ],
+  "regex": [
+    ["(?<![\\w$.\\-/@])DSH(?![\\w$])", "Koschei"],
+    ["(?<![\\w$.\\-/@])Harness(?![\\w$\\-])", "Koschei"]
+  ],
+  "scoped": [
+    {
+      "$comment": "Default workspace folder <Documents>/deepseek-harness/default-workspace is visible in Finder.",
+      "path": "node_modules/@deepseek-ai/dsh-api-workspace-controller/lib/index.js",
+      "replace": [["\"deepseek-harness\", DEFAULT_WORKSPACE_DIRECTORY", "\"Koschei\", DEFAULT_WORKSPACE_DIRECTORY"]]
+    },
+    {
+      "$comment": "Terminal launcher: the executable is named after productName.",
+      "path": "cli/bin/dsh",
+      "replace": [["DeepSeek Harness Helper (Plugin)", "Koschei Helper (Plugin)"]]
+    },
+    {
+      "path": "cli/bin/dsh.cmd",
+      "replace": [["\\DeepSeek Harness.exe\"", "\\Koschei.exe\""]]
+    }
+  ],
+  "assets": [
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/favicon.svg", "assets/favicon.svg"],
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/favicon-dark.svg", "assets/favicon-dark.svg"],
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/icon-192.png", "assets/icon-192.png"],
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/icon-512.png", "assets/icon-512.png"],
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/icon-maskable-512.png", "assets/icon-maskable-512.png"],
+    ["node_modules/@deepseek-ai/dsh-web-frontend/dist/apple-touch-icon.png", "assets/apple-touch-icon.png"]
+  ],
+  "gate": {
+    "patterns": ["DeepSeek Harness", "(?<![\\w$.\\-/@])DSH(?![\\w$])"],
+    "allowFiles": ["(^|/)(LICENSE|NOTICE|THIRD_PARTY_NOTICES)[^/]*$", "(^|/)notices/", "\\.map$"]
+  }
+}

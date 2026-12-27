@@ -1,0 +1,9 @@
+(version 1)
+; offline-egress gate: everything is allowed except outbound network to anything but loopback and unix sockets.
+; Denials are logged to the unified log ("deny(1) network-outbound ...") with the process name and pid.
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))
+; mDNSResponder is the system DNS resolver: a denied connect here means a process tried to resolve a name.
+(deny network-outbound (remote unix-socket (path-literal "/private/var/run/mDNSResponder")))

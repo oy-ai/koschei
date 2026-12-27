@@ -1,0 +1,31 @@
+# konyok serve.toml for the Koschei desktop app. Rendered by the app (src/konyok-sidecar.ts) into
+# <userData>/konyok/serve.toml at every konyok (re)start; never edited by hand. Placeholders: {{PORT}},
+# {{BEARER_FILE}}, {{CACHE_DIR}}, {{DEVICE}}, {{N_CTX}}, {{MODEL_REF}}. The [[model]] block is dropped while no
+# model is chosen or the chosen one is not in the cache (an uncached reference fails konyok's startup).
+memory_policy = "evict_idle"
+
+[server]
+preload = false            # nothing loads until the first request
+shutdown_grace_s = 5       # app quit: running generations get 5 s, then konyok exits
+
+[[listener]]
+bind = "127.0.0.1:{{PORT}}"          # loopback only, port picked free by the app at each launch
+bearer_file = "{{BEARER_FILE}}"      # 0600, random per launch; the Host gets the same value as KONYOK_API_KEY
+
+[pull]
+cache_dir = "{{CACHE_DIR}}"          # shared with the app's `konyok pull` runs
+auto_download = false                # serve never downloads
+offline = true                       # serve never touches the network (the child also gets KONYOK_OFFLINE=1)
+serve_cached = true                  # every pulled model is also served under its ref
+device = "{{DEVICE}}"
+
+# ---- the chosen model (dropped when none is chosen or it is not cached) ----
+[[model]]
+id = "local"
+path = "{{MODEL_REF}}"
+device = "{{DEVICE}}"
+ttl_s = 900                          # unload after 15 idle minutes: give memory back to the computer
+[model.options]
+n_ctx = {{N_CTX}}                    # = contextWindow of `local` in the koschei preset
+[model.variants]
+"local:fast" = { chat_template_kwargs = { enable_thinking = false } }

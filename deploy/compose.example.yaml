@@ -1,0 +1,31 @@
+name: dsh
+
+services:
+  dsh:
+    image: dsh:${DSH_TAG:-latest}
+    container_name: dsh
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 4g
+    cpus: 4
+    pids_limit: 512
+    ports:
+      - "127.0.0.1:8443:443"
+    environment:
+      DSH_BIND: 0.0.0.0
+      DSH_PORT: "443"
+      DSH_PUBLIC_URL: https://dsh.example.com/
+      DSH_TELEMETRY_DISABLED: "1"
+      DSH_TELEMETRY_MODE: DISABLED
+      DO_NOT_TRACK: "1"
+    volumes:
+      - ./data:/data
+      - ./src:/src
+      - ./certs:/certs:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.env.NODE_TLS_REJECT_UNAUTHORIZED='0';fetch('https://127.0.0.1:443/',{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 3

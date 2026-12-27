@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for SAFETY.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write SAFETY.md
+/safety:
+  en: a374f70c56b3f221
+  zh: a07f7a9ba9af40fc
+/safety/experimental-status:
+  en: c7e0539c1b4c31a1
+  zh: 3c0fabfa66d9b510
+/safety/sandbox-limitations:
+  en: b2e1f327aa0613cc
+  zh: fec0e1211d4bfdb5
+/safety/responsible-use:
+  en: ca3e9da7c0b360fe
+  zh: c0a6891a197d48cd
+/safety/no-warranty-or-liability:
+  en: 9fe490a8506bc872
+  zh: 01aff9720c5b6d01
